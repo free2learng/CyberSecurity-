@@ -1,0 +1,15 @@
+# Dependabot checks every week for outdated or vulnerable dependencies
+# and opens a pull request with the update. You review and merge it.
+version: 2
+updates:
+  - package-ecosystem: "npm"          # website packages in package.json
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:                            # bundle minor/patch updates into one PR to reduce noise
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "github-actions" # the CI workflow's own building blocks
+    directory: "/"
+    schedule:
+      interval: "weekly"

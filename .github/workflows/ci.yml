@@ -1,0 +1,37 @@
+# Runs on every pull request and every push to main.
+# 1. Installs exactly the versions in package-lock.json
+# 2. Fails if any dependency has a high or critical known vulnerability
+# 3. Checks the site builds
+# 4. Generates an SBOM (software bill of materials) and attaches it to the run
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read          # least privilege: this workflow can only read the code
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install exact dependencies
+        run: npm ci
+      - name: Check for known vulnerabilities
+        run: npm audit --audit-level=high
+      - name: Build
+        run: npm run build
+      - name: Generate SBOM (CycloneDX)
+        run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
+      - name: Save SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom.cdx.json
