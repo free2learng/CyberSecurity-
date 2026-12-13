@@ -31,7 +31,7 @@ export default function Header() {
         </div>
         <nav className="mods scroll" ref={nav} aria-label="Modules">
           {mods.map((m: any) => (
-            <Link key={m.id} href={`/learn/${m.id}/1`} aria-current={m.id === cur ? 'page' : undefined}>
+            <Link key={m.id} href={`/learn/${m.id}`} aria-current={m.id === cur ? 'page' : undefined}>
               {m.name}<small><i style={{ width: Math.round((seenIn(m, v) / nSteps(m)) * 100) + '%' }} /></small>
             </Link>
           ))}

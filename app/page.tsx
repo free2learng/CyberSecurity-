@@ -32,7 +32,7 @@ export default function Home() {
         {mods.map((m: any, i: number) => {
           const s = seenIn(m, p.v), q = p.q[m.id];
           return (
-            <Link key={m.id} className="mcard" href={stepHref(i, 0)}>
+            <Link key={m.id} className="mcard" href={`/learn/${m.id}`}>
               <h3>{m.name}</h3><p>{m.sum}</p>
               <div className="bar"><i style={{ width: Math.round((s / nSteps(m)) * 100) + '%' }} /></div>
               <div className="meta"><span>{m.lessons.length} lessons · lab · quiz</span><span>{q == null ? 'Quiz not taken' : `Quiz ${q}/${m.quiz.length}`}</span></div>
