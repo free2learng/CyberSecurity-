@@ -181,3 +181,28 @@ a.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .glo-list div{background:var(--sur);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .glo-list dt{font:700 18px "Space Grotesk",sans-serif}
 .glo-list dd{margin:4px 0 0;color:var(--mut);font-size:15px}
+/* ---------- named steps & module overview ---------- */
+.modbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin:-6px 0 14px}
+.modbar a{font-weight:600;color:var(--acc2);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.steps{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.steps .btn.pri{max-width:min(420px,100%);text-align:center;line-height:1.25;padding:8px 16px}
+.stepchips{order:-1;flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}
+.stepchips a{display:flex;gap:10px;align-items:center;min-height:52px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--sur);font-size:14px;line-height:1.3}
+.stepchips a b{flex:none;min-width:30px;height:30px;padding:0 6px;border-radius:15px;display:grid;place-items:center;border:2px solid var(--line);font-size:13px}
+.stepchips a.seen b{border-color:var(--mut)}
+.stepchips a.on{border-color:var(--acc)}
+.stepchips a.on b{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:600px){
+  .stepchips{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px}
+  .stepchips a{flex:0 0 72%;scroll-snap-align:center}
+  .steps .btn{flex:1}
+}
+.ovw{display:grid;gap:10px;margin-top:16px;padding:0;list-style:none;counter-reset:none}
+.ovw a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;background:var(--sur);border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}
+.ovw a:hover{border-color:var(--acc)}
+.ovw .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif;border:2px solid var(--line)}
+.ovw .done .n{background:var(--acc);border-color:var(--acc);color:#fff}
+.ovw h3{font-size:19px;margin-bottom:2px}
+.ovw p{margin:0;color:var(--mut);font-size:15px}
+.ovw .tag{white-space:nowrap}
+@media(max-width:600px){.ovw a{grid-template-columns:auto minmax(0,1fr);padding:12px}.ovw a>span:last-child{grid-column:2;justify-self:start}.ovw a>span:last-child:empty{display:none}}
